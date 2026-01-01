@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOKO ONLINE LINZSTR</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:url('https://files.catbox.moe/x8yzlf.jpg') no-repeat center/cover;
+color:#eaf6ff;
+min-height:100vh;
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#0a2cff,#4fdcff);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+animation:fadeOut 2s ease 3s forwards;
+}
+#intro h1{
+font-size:2.6em;
+animation:zoom 2s infinite alternate;
+}
+@keyframes zoom{to{transform:scale(1.15)}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+
+/* HEADER */
+header{
+text-align:center;
+padding:25px;
+backdrop-filter:blur(6px);
+}
+header h1{color:#7ee7ff}
+
+/* MENU GRID (TETAP) */
+.menu{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:30px;
+padding:30px;
+}
+
+/* KARTU MENU */
+.card{
+background:rgba(0,40,90,.75);
+border-radius:20px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 22px #5fdcff;
+}
+
+/* FOTO MENU — DITINGGIKAN LAGI */
+.card img{
+width:100%;
+height:380px; /* SEBELUM 320px */
+object-fit:cover;
+}
+
+/* TEKS MENU */
+.card .text{
+padding:22px;
+font-size:1.1em;
+font-weight:600;
+text-align:center;
+}
+
+/* MODAL */
+#modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+.modal-box{
+background:#081a33;
+width:90%;
+max-width:450px;
+padding:20px;
+border-radius:15px;
+text-align:center;
+max-height:90vh;
+overflow:auto;
+}
+.modal-box img{
+width:100%;
+border-radius:10px;
+}
+.owner{
+display:block;
+margin-top:15px;
+padding:12px;
+background:#2df3ff;
+color:#002;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+.close{
+margin-top:12px;
+padding:10px;
+background:#ff4f4f;
+border:none;
+border-radius:8px;
+color:#fff;
+cursor:pointer;
+}
+
+/* RATING */
+.rating{
+margin:30px;
+background:rgba(0,30,80,.75);
+padding:18px;
+border-radius:15px;
+}
+.star{color:gold;font-size:1.3em}
+</style>
+</head>
+
+<body>
+
+<div id="intro"><h1>WELCOME TO WEBSITE TOKO ONLINE LINZSTR</h1></div>
+
+<audio autoplay>
+<source src="https://files.catbox.moe/f8w8ps.mp4" type="audio/mp4">
+</audio>
+
+<header>
+<h1>LINZZ STORE</h1>
+<p>All Payment • Trusted • Fast Respon</p>
+</header>
+
+<section class="menu">
+<script>
+const menus=[
+["SC BOT LINZZ-HOST","RP 20.000 / RP 30.000","https://files.catbox.moe/rsn1ft.jpg"],
+["SC JPM","RP 4.000","https://files.catbox.moe/brdj33.jpg"],
+["APK BUG","RP 15.000","https://files.catbox.moe/mi469p.jpg"],
+["RESELLER APK BUG","RP 25.000","https://files.catbox.moe/mi469p.jpg"],
+["JASA CREATE WEB BUG/APK","RP 20.000","https://files.catbox.moe/mi469p.jpg"],
+["JASA CREATE WEB TOP UP / PRODUK","RP 20.000","https://files.catbox.moe/zomqrd.jpg"],
+["RESELLER PANEL","RP 7.000","https://files.catbox.moe/0ttmy2.jpg"],
+["PANEL 1GB–UNLI","RP 1.000 – RP 10.000","https://files.catbox.moe/0ttmy2.jpg"],
+["JASA PASANG BOT","RP 5.000","https://files.catbox.moe/7jbxm8.jpg"],
+["JASHER (JASA SHARE)","Klik untuk detail","https://files.catbox.moe/brdj33.jpg"],
+["MURLOG","RP 2.000 – RP 7.000","https://files.catbox.moe/3gn11l.jpg"],
+["MURJPM","RP 10.000","https://files.catbox.moe/brdj33.jpg"],
+["JASBUG","RP 5.000 / Nomor","https://files.catbox.moe/mi469p.jpg"],
+["MURBUG","RP 15.000","https://files.catbox.moe/lwuwep.jpg"],
+["SEWA BOT JB","RP 15.000","https://files.catbox.moe/7jbxm8.jpg"],
+["SEWA BOT JAGA GB","RP 17.000 / RP 30.000","https://files.catbox.moe/7jbxm8.jpg"],
+["ALIGHT MOTION PREMIUM","RP 5.000","https://files.catbox.moe/fl0ko0.jpg"],
+["NOKOS ALL NEGARA","Mulai 5K","https://files.catbox.moe/mc1e9c.jpg"],
+["MURNOK","RP 7.000","https://files.catbox.moe/mc1e9c.jpg"],
+["MURSUN","RP 7.000","https://files.catbox.moe/eli7mp.jpg"],
+["JASA LOGO","RP 2.000 – RP 25.000","https://files.catbox.moe/3gn11l.jpg"],
+["PLP / TEMPLATE LOGO","RP 2.000","https://files.catbox.moe/3gn11l.jpg"],
+["APK LOGO","RP 5.000","https://files.catbox.moe/3gn11l.jpg"],
+["MURPP","COMING SOON","https://files.catbox.moe/3gn11l.jpg"],
+["JASA DAGET","RP 1.000 – RP 10.000","https://files.catbox.moe/mi469p.jpg"],
+["BAHAN JPM","RP 5.000","https://files.catbox.moe/brdj33.jpg"]
+];
+
+document.write(menus.map(m=>`
+<div class="card" onclick="openModal('${m[0]}','${m[1]}')">
+<img src="${m[2]}">
+<div class="text">${m[0]}<br>${m[1]}</div>
+</div>
+`).join(""));
+</script>
+</section>
+
+<div id="modal">
+<div class="modal-box">
+<h3 id="title"></h3>
+<img src="https://files.catbox.moe/10t03a.jpg">
+<p>
+<b>ALL PAYMENT LINZZ</b><br><br>
+DANA 081318275859<br>
+A/N RITA RAMADHAN
+</p>
+<a class="owner" href="http://t.me/linzzstorereal">CONTACT OWNER</a>
+<button class="close" onclick="closeModal()">TUTUP</button>
+</div>
+</div>
+
+<div class="rating">
+<h3>⭐ Rating Pelanggan</h3>
+<p>
+<span class="star">★★★★★</span> Trusted Seller<br>
+<span class="star">★★★★★</span> Fast Respon
+</p>
+</div>
+
+<script>
+function openModal(t,p){
+modal.style.display='flex';
+title.innerText=t+" - "+p;
+}
+function closeModal(){
+modal.style.display='none';
+}
+</script>
+
+</body>
+</html>
